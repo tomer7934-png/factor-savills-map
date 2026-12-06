@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מפת היצע · Factor Savills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d6001c;--yellow:#ffd500;--ink:#1d1d1f;--mute:#6b6b70;--line:#e6e6ea;--bg:#fff;--soft:#f6f6f8;--off:#9ca3af}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 Heebo,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--ink);color:#fff;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+.logo b{background:var(--red);color:#fff;padding:2px 8px;border-radius:3px}
+.logo span{color:var(--yellow)}
+header .sub{color:#c9c9cf;font-size:13px}
+header .count{margin-inline-start:auto;font-size:13px;color:#c9c9cf;white-space:nowrap}
+.wrap{flex:1;display:grid;grid-template-columns:380px 1fr;min-height:0}
+aside{border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#fff;z-index:2}
+.filters{padding:14px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.filters input,.filters select{width:100%;height:42px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:34px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{overflow-y:auto;flex:1}
+.item{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:start;color:inherit}
+.item:hover,.item.on{background:var(--soft)}
+.thumb{width:64px;height:64px;border-radius:8px;background:var(--soft) center/cover;display:grid;place-items:center;color:var(--off);font-size:11px}
+.item h3{margin:0;font-size:15px;font-weight:700}
+.item .addr{color:var(--mute);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{font-size:12px;padding:1px 8px;border-radius:4px;background:var(--soft);white-space:nowrap}
+.empty{padding:30px 16px;color:var(--mute);text-align:center}
+#map{height:100%;width:100%;background:#e9eef2}
+.mapbox{position:relative;min-height:0;overflow:hidden}
+.pin{background:var(--red);color:#fff;font:700 12px Heebo,sans-serif;padding:4px 9px;border-radius:14px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3);border:2px solid #fff;position:relative;display:inline-block;margin-bottom:7px;cursor:pointer}
+.pin::after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--red)}
+.pin.on{background:var(--ink)}.pin.on::after{border-top-color:var(--ink)}
+.lp{transform:translate(-50%,calc(-100% - 7px))}.leaflet-div-icon{background:none;border:0}
+.glist{margin-top:14px;border-top:1px solid var(--line)}.glist .item{padding-inline:0}.glist .thumb{font-size:12px;color:var(--ink);text-align:center;line-height:1.2}
+.approx{margin-top:10px;font-size:12px;color:var(--mute)}
+.mapmsg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);font-size:14px}
+.detail{position:absolute;top:12px;bottom:12px;inset-inline-start:12px;width:min(420px,calc(100% - 24px));background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:1200;display:none;flex-direction:column;overflow:hidden}
+.detail.open{display:flex}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--ink);height:240px;flex:none}
+.gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;cursor:zoom-in}
+.gal .none{flex:none;width:100%;display:grid;place-items:center;color:#aaa;font-size:14px}
+.galnav{position:absolute;top:200px;inset-inline:10px;display:flex;justify-content:space-between;pointer-events:none}
+.galnav button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:18px}
+.close{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.95);font-size:20px;cursor:pointer;z-index:2}
+.dbody{padding:16px 18px 20px;overflow-y:auto}
+.dbody h2{margin:0;font-size:22px;line-height:1.15}
+.dbody .addr{color:var(--mute);margin-top:2px}
+.big{display:flex;gap:18px;margin:14px 0;padding:12px 0;border-block:1px solid var(--line)}
+.big div{display:grid}.big b{font-size:22px;font-weight:800}.big small{color:var(--mute);font-size:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+dt{color:var(--mute);font-size:13px;white-space:nowrap}dd{margin:0;font-size:14px}
+dd.na{color:var(--off)}
+.notes{margin-top:14px;background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav a{flex:1;text-align:center;padding:10px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;font-size:14px}
+.nav a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:3000;display:none;align-items:center;justify-content:center}
+.lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:90vh}
+.sheetbtn{display:none}
+@media(max-width:760px){
+  header .sub{display:none}
+  .wrap{grid-template-columns:1fr;position:relative}
+  aside{position:absolute;inset-inline:0;bottom:0;height:46%;z-index:1100;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);transition:height .25s;border:0}
+  aside.min{height:118px}
+  .sheetbtn{display:block;margin:6px auto 0;width:44px;height:5px;border-radius:3px;background:#ccc;border:0;padding:0;cursor:pointer;flex:none}
+  .filters{padding:10px 12px}
+  .detail{top:auto;bottom:0;inset-inline:0;width:100%;height:88%;border-radius:16px 16px 0 0}
+}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><b>Factor</b><span>Savills</span></div>
+  <div class="sub">מפת היצע משרדים · לשימוש פנימי של מתווכי המשרד</div>
+  <div class="count" id="count"></div>
+</header>
+<div class="wrap">
+  <aside id="side">
+    <button class="sheetbtn" id="sheetbtn" aria-label="הגדל או מזער רשימה"></button>
+    <div class="filters">
+      <input id="q" type="search" placeholder="חיפוש לפי בניין, כתובת או אזור">
+      <div class="chips" id="sizeChips">
+        <button class="chip" data-size="all" aria-pressed="true">כל הגדלים</button>
+        <button class="chip" data-size="0-500" aria-pressed="false">עד 500 מ״ר</button>
+        <button class="chip" data-size="500-1000" aria-pressed="false">500–1,000</button>
+        <button class="chip" data-size="1000-99999" aria-pressed="false">1,000+</button>
+      </div>
+      <select id="deal" aria-label="סוג עסקה">
+        <option value="">כל סוגי העסקה</option>
+        <option value="direct">השכרה ישירה</option>
+        <option value="sublease">שכירות משנה</option>
+        <option value="takeover">טייק־אובר</option>
+      </select>
+          </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <div class="mapbox">
+    <div id="map"></div>
+    <div class="detail" id="detail" role="dialog" aria-modal="false">
+      <button class="close" id="close" aria-label="סגור">×</button>
+      <div class="gal" id="gal"></div>
+      <div class="galnav" id="galnav"><button id="gprev" aria-label="הקודמת">›</button><button id="gnext" aria-label="הבאה">‹</button></div>
+      <div class="dbody" id="dbody"></div>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lb"><img id="lbimg" alt=""></div>
+
+<script>
+{
+const GMAPS_KEY='AIzaSyCYCwbQ-NFgzpvNMm7H6o-lCtqUzt4os5k';
+const GMAPS_MAP_ID='DEMO_MAP_ID';
+const DEAL={direct:'השכרה ישירה',sublease:'שכירות משנה',takeover:'טייק־אובר'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||n===''?'':Number(n).toLocaleString('he-IL');
+const safeUrl=u=>/^(https:\/\/|photos\/)/.test(u)?u:'';
+const $=id=>document.getElementById(id);
+let all=[],markers={},current=null,size='all',map=null,AM=null,mode=null,gmBad=false;
+
+function loadGoogle(){
+  return new Promise((res,rej)=>{
+    if(!GMAPS_KEY||GMAPS_KEY.startsWith('PASTE'))return rej(new Error('nokey'));
+    window.__gmInit=res;
+    window.gm_authFailure=()=>useFree();
+    const sc=document.createElement('script');
+    sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GMAPS_KEY)+'&language=iw&region=IL&loading=async&libraries=marker&callback=__gmInit';
+    sc.async=true;sc.onerror=()=>rej(new Error('load'));document.head.appendChild(sc);
+  });
+}
+{const ce=console.error.bind(console);console.error=(...a)=>{if(/MapError|Google Maps JavaScript API error/.test(String(a[0]))){gmBad=true;if(mode==='g')useFree()}ce(...a)}}
+function addScript(src){return new Promise((r,j)=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+async function useFree(){
+  if(mode==='leaf')return;mode='leaf';
+  for(const k in markers){try{markers[k].map=null}catch(e){}}markers={};map=null;
+  const el=$('map');el.innerHTML='';const fresh=el.cloneNode(false);el.replaceWith(fresh);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(css);
+  try{await addScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')}catch(e){fresh.innerHTML='<div class="mapmsg">לא הצלחנו לטעון את המפה.</div>';return}
+  map=L.map('map').setView([32.085,34.79],13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  await dataP;render();fit();
+}
+const gid=l=>l.group||l.id;
+function pinEl(label,on){
+  const d=document.createElement('div');d.className='pin'+(on?' on':'');d.textContent=label;return d;
+}
+function leafIcon(label,on){const d=pinEl(label,on);d.classList.add('lp');return L.divIcon({className:'',html:d.outerHTML,iconSize:null})}
+function syncMarkers(vis){
+  if(!map)return;
+  const groups={};vis.forEach(l=>{(groups[gid(l)]=groups[gid(l)]||[]).push(l)});
+  for(const k in markers){if(!groups[k]){if(mode==='g')markers[k].map=null;else map.removeLayer(markers[k]);delete markers[k]}}
+  for(const k in groups){
+    const items=groups[k],first=items[0],on=items.some(x=>x.id===current);
+    const label=items.length>1?`${items.length} שטחים`:(first.sqm?fmt(first.sqm)+' מ״ר':'משרד');
+    if(mode==='g'){
+      if(!markers[k]){const m=new AM({map,position:{lat:first.lat,lng:first.lng},content:pinEl(label,on),title:first.title,gmpClickable:true});
+        m.addEventListener('gmp-click',()=>pinClick(k));markers[k]=m}
+      else{markers[k].content=pinEl(label,on);markers[k].zIndex=on?999:null}
+    }else{
+      if(!markers[k]){markers[k]=L.marker([first.lat,first.lng],{icon:leafIcon(label,on),title:first.title}).addTo(map).on('click',()=>pinClick(k))}
+      else{markers[k].setIcon(leafIcon(label,on));markers[k].setZIndexOffset(on?999:0)}
+    }
+  }
+}
+function pinClick(k){const items=all.filter(matches).filter(l=>gid(l)===k);if(items.length===1)open(items[0].id);else if(items.length)openGroup(items)}
+function openGroup(items){
+  $('gal').innerHTML='';$('gal').style.display='none';$('galnav').style.display='none';
+  $('dbody').innerHTML=`<h2>${esc(items[0].address)}</h2><div class="addr">${items.length} שטחים פנויים בבניין</div>
+    <div class="glist">${items.map(l=>`<button class="item" data-open="${esc(l.id)}"><div class="thumb">${l.floor?'קומה<br>'+esc(l.floor):''}</div>
+    <div><h3>${esc(l.title)}</h3><div class="tags">${l.sqm?`<span class="tag">${fmt(l.sqm)} מ״ר</span>`:''}${l.price?`<span class="tag">${esc(l.price)}</span>`:''}${l.entry?`<span class="tag">כניסה: ${esc(l.entry)}</span>`:''}</div></div></button>`).join('')}</div>`;
+  $('detail').classList.add('open');panTo(items[0]);
+}
+function panTo(l,minZoom){
+  if(!map||!l)return;
+  if(mode==='g'){map.panTo({lat:l.lat,lng:l.lng});if(minZoom&&map.getZoom()<minZoom)map.setZoom(minZoom)}
+  else map.setView([l.lat,l.lng],minZoom?Math.max(map.getZoom(),minZoom):map.getZoom());
+}
+function fit(){
+  let vis=all.filter(matches);if(!map||!vis.length)return;
+  const core=vis.filter(l=>l.lat<32.11&&l.lng<34.85);if(core.length)vis=core;
+  const bottom=innerWidth<=760?Math.round(innerHeight*.48):60;
+  if(mode==='g'){
+    const bb=new google.maps.LatLngBounds();vis.forEach(l=>bb.extend({lat:l.lat,lng:l.lng}));
+    map.fitBounds(bb,{top:60,left:50,right:50,bottom});
+    google.maps.event.addListenerOnce(map,'idle',()=>{if(map.getZoom()>15)map.setZoom(15)});
+  }else map.fitBounds(L.latLngBounds(vis.map(l=>[l.lat,l.lng])),{paddingTopLeft:[50,60],paddingBottomRight:[50,bottom],maxZoom:15});
+}
+function matches(l){
+  const q=$('q').value.trim();
+  if(q&&!(l.title+' '+l.address+' '+(l.area||'')).includes(q))return false;
+  if($('deal').value&&l.deal!==$('deal').value)return false;
+  if(size!=='all'){const[a,b]=size.split('-').map(Number);if(!l.sqm||l.sqm<a||l.sqm>b)return false}
+  return true;
+}
+function render(){
+  const vis=all.filter(matches);
+  $('count').textContent=`${vis.length} משרדים פנויים`;
+  $('list').innerHTML=vis.length?vis.map(l=>{
+    const ph=l.photos&&l.photos[0]?safeUrl(l.photos[0]):'';
+    return `<button class="item ${current===l.id?'on':''}" data-id="${esc(l.id)}">
+      <div class="thumb" ${ph?`style="background-image:url('${esc(ph)}')"`:''}>${ph?'':'אין תמונה'}</div>
+      <div><h3>${esc(l.title)}</h3><div class="addr">${esc(l.address)}</div>
+      <div class="tags">${l.sqm?`<span class="tag">${fmt(l.sqm)} מ״ר</span>`:''}${l.deal?`<span class="tag">${esc(DEAL[l.deal])}</span>`:''}
+      ${l.entry?`<span class="tag">כניסה: ${esc(l.entry)}</span>`:''}</div></div></button>`}).join('')
+    :'<div class="empty">אין נכסים שמתאימים לסינון</div>';
+  syncMarkers(vis);
+}
+function row(k,v){return `<dt>${k}</dt><dd class="${v?'':'na'}">${v?esc(v):'לא צוין'}</dd>`}
+function open(id){
+  const l=all.find(x=>x.id===id);if(!l)return;
+  current=id;render();
+  $('gal').style.display='';
+  const photos=(l.photos||[]).map(safeUrl).filter(Boolean);
+  $('gal').innerHTML=photos.length?photos.map(p=>`<img src="${esc(p)}" alt="${esc(l.title)}" loading="lazy">`).join(''):'<div class="none">עדיין אין תמונות לנכס הזה</div>';
+  $('galnav').style.display=photos.length>1?'flex':'none';
+  $('gal').scrollLeft=0;
+  const q=encodeURIComponent(l.lat+','+l.lng);
+  $('dbody').innerHTML=`<h2>${esc(l.title)}</h2><div class="addr">${esc(l.address)}</div>
+    <div class="big"><div><b>${l.sqm?fmt(l.sqm):'—'}</b><small>מ״ר</small></div>
+      <div><b>${esc(l.floor||'—')}</b><small>קומה</small></div></div>
+    ${l.sqmNote?`<div class="notes" style="margin:0 0 12px">${esc(l.sqmNote)}</div>`:''}
+    <dl>${row('סוג עסקה',DEAL[l.deal])}${row('מצב המשרד',l.condition)}${row('עמדות עבודה',l.workstations)}
+    ${row('מועד כניסה',l.entry)}${row('מחיר למ״ר',l.price)}${row('דמי ניהול',l.mgmt)}${row('חניות',l.parking)}
+    ${row('בלעדיות',l.exclusive?'בלעדי ל־Factor Savills':'')}${row('איש קשר',l.contact)}${row('פורסם',l.added)}</dl>${l.approx?'<div class="approx">המיקום על המפה משוער</div>':''}
+    ${l.notes?`<div class="notes">${esc(l.notes)}</div>`:''}
+    <div class="nav"><a href="https://waze.com/ul?ll=${q}&navigate=yes" target="_blank" rel="noopener">ניווט ב־Waze</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">פתח ב־Google Maps</a></div>`;
+  $('detail').classList.add('open');
+  panTo(l);
+}
+function closeD(){$('detail').classList.remove('open');current=null;render()}
+$('close').onclick=closeD;
+$('dbody').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('lb').classList.remove('open');closeD()}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;open(b.dataset.id);panTo(all.find(x=>x.id===b.dataset.id),15)});
+$('q').oninput=render;$('deal').onchange=render;
+$('sizeChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;size=c.dataset.size;
+  for(const x of $('sizeChips').children)x.setAttribute('aria-pressed',x===c);render()});
+const step=d=>{const g=$('gal');g.scrollBy({left:-d*g.clientWidth,behavior:'smooth'})};
+$('gprev').onclick=()=>step(-1);$('gnext').onclick=()=>step(1);
+$('gal').addEventListener('click',e=>{if(e.target.tagName==='IMG'){$('lbimg').src=e.target.src;$('lb').classList.add('open')}});
+$('lb').onclick=()=>$('lb').classList.remove('open');
+$('sheetbtn').onclick=()=>$('side').classList.toggle('min');
+
+const dataP=fetch('listings.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+  all=(d.listings||[]).filter(l=>isFinite(l.lat)&&isFinite(l.lng));render();
+}).catch(()=>{$('list').innerHTML='<div class="empty">לא הצלחנו לטעון את רשימת הנכסים</div>'});
+
+loadGoogle().then(async()=>{
+  const {Map}=await google.maps.importLibrary('maps');
+  ({AdvancedMarkerElement:AM}=await google.maps.importLibrary('marker'));
+  if(mode==='leaf')return;
+  if(gmBad)return useFree();
+  mode='g';
+  map=new Map($('map'),{center:{lat:32.085,lng:34.79},zoom:13,mapId:GMAPS_MAP_ID,
+    gestureHandling:'greedy',mapTypeControl:true,streetViewControl:true,fullscreenControl:false,clickableIcons:false});
+  let ok=false;google.maps.event.addListenerOnce(map,'tilesloaded',()=>{ok=true});
+  setTimeout(()=>{if(!ok&&mode==='g')useFree()},5000);
+  await dataP;if(mode!=='g')return;render();fit();
+}).catch(()=>useFree());
+}
+</script>
+</body>
+</html>
