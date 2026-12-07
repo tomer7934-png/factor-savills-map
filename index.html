@@ -2,119 +2,224 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>מפת היצע · Factor Savills</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#d6001c;--yellow:#ffd500;--ink:#1d1d1f;--mute:#6b6b70;--line:#e6e6ea;--bg:#fff;--soft:#f6f6f8;--off:#9ca3af}
+:root{--red:#d6001c;--red-d:#b00017;--yellow:#ffd500;--ink:#1d1d1f;--ink2:#3a3a3f;--mute:#6b6b70;--line:#e7e7ec;--bg:#f4f4f7;--card:#fff;--soft:#f6f6f9;--off:#a1a1aa;
+  --r:12px;--sh:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);--sh2:0 12px 40px rgba(0,0,0,.22)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{font:15px/1.5 Heebo,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+/* header */
 header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--ink);color:#fff;flex:none}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.2px}
-.logo b{background:var(--red);color:#fff;padding:2px 8px;border-radius:3px}
-.logo span{color:var(--yellow)}
-header .sub{color:#c9c9cf;font-size:13px}
-header .count{margin-inline-start:auto;font-size:13px;color:#c9c9cf;white-space:nowrap}
-.wrap{flex:1;display:grid;grid-template-columns:380px 1fr;min-height:0}
-aside{border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#fff;z-index:2}
-.filters{padding:14px;border-bottom:1px solid var(--line);display:grid;gap:10px}
-.filters input,.filters select{width:100%;height:42px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:34px}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+.logo b{background:var(--red);color:#fff;padding:2px 8px;border-radius:4px}.logo span{color:var(--yellow)}
+header .sub{color:#b9b9c2;font-size:13px}
+header .sp{flex:1}
+header .count{font-size:13px;color:#b9b9c2;white-space:nowrap}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.btn.pri{background:var(--red);color:#fff}.btn.pri:hover{background:var(--red-d)}
+.btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{background:none;color:var(--mute)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #f1c2c8}
+.btn:disabled{opacity:.5;cursor:default}
+/* layout */
+.wrap{flex:1;display:grid;grid-template-columns:400px 1fr;min-height:0}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--bg);z-index:2;border-inline-end:1px solid var(--line)}
+.filters{padding:14px 14px 10px;display:grid;gap:10px;background:var(--card);border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 40px 0 12px;font-size:16px;background:var(--soft)}
+.search input:focus{outline:2px solid var(--ink);background:#fff}
+.search svg{position:absolute;top:12px;right:12px;color:var(--mute)}
+.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;min-height:34px}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.list{overflow-y:auto;flex:1}
-.item{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:start;color:inherit}
-.item:hover,.item.on{background:var(--soft)}
-.thumb{width:64px;height:64px;border-radius:8px;background:var(--soft) center/cover;display:grid;place-items:center;color:var(--off);font-size:11px}
-.item h3{margin:0;font-size:15px;font-weight:700}
-.item .addr{color:var(--mute);font-size:13px}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.tag{font-size:12px;padding:1px 8px;border-radius:4px;background:var(--soft);white-space:nowrap}
+select.deal{height:34px;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:13px;background:#fff}
+.list{overflow-y:auto;flex:1;padding:10px;display:grid;gap:8px;align-content:start}
+.item{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px;border-radius:var(--r);border:1px solid transparent;background:var(--card);box-shadow:var(--sh);cursor:pointer;text-align:start;width:100%}
+.item:hover{border-color:#d6d6de}.item.on{border-color:var(--ink)}
+.thumb{width:84px;height:84px;border-radius:9px;background:var(--soft) center/cover;display:grid;place-items:center;color:var(--off);font-size:11px;position:relative}
+.thumb i{position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:11px;padding:0 6px;border-radius:6px}
+.item h3{margin:2px 0 0;font-size:15px;font-weight:700;line-height:1.3}
+.item .addr{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.k{background:#fff7cc;border-color:#f3e08a}
 .empty{padding:30px 16px;color:var(--mute);text-align:center}
-#map{height:100%;width:100%;background:#e9eef2}
+/* map */
 .mapbox{position:relative;min-height:0;overflow:hidden}
-.pin{background:var(--red);color:#fff;font:700 12px Heebo,sans-serif;padding:4px 9px;border-radius:14px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3);border:2px solid #fff;position:relative;display:inline-block;margin-bottom:7px;cursor:pointer}
+#map{height:100%;width:100%;background:#e9eef2}
+.pin{background:var(--red);color:#fff;font:700 12px Heebo,sans-serif;padding:4px 10px;border-radius:14px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3);border:2px solid #fff;position:relative;display:inline-block;margin-bottom:7px;cursor:pointer}
 .pin::after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--red)}
 .pin.on{background:var(--ink)}.pin.on::after{border-top-color:var(--ink)}
 .lp{transform:translate(-50%,calc(-100% - 7px))}.leaflet-div-icon{background:none;border:0}
-.glist{margin-top:14px;border-top:1px solid var(--line)}.glist .item{padding-inline:0}.glist .thumb{font-size:12px;color:var(--ink);text-align:center;line-height:1.2}
-.approx{margin-top:10px;font-size:12px;color:var(--mute)}
 .mapmsg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);font-size:14px}
-.detail{position:absolute;top:12px;bottom:12px;inset-inline-start:12px;width:min(420px,calc(100% - 24px));background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:1200;display:none;flex-direction:column;overflow:hidden}
+.banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;z-index:1300;display:none;gap:10px;align-items:center;box-shadow:var(--sh2);font-size:14px}
+.banner.show{display:flex}.banner button{background:none;border:0;color:var(--yellow);font-weight:700}
+/* detail drawer */
+.detail{position:absolute;top:12px;bottom:12px;inset-inline-start:12px;width:min(440px,calc(100% - 24px));background:#fff;border-radius:16px;box-shadow:var(--sh2);z-index:1200;display:none;flex-direction:column;overflow:hidden}
 .detail.open{display:flex}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--ink);height:240px;flex:none}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--ink);height:250px;flex:none}
 .gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;cursor:zoom-in}
 .gal .none{flex:none;width:100%;display:grid;place-items:center;color:#aaa;font-size:14px}
-.galnav{position:absolute;top:200px;inset-inline:10px;display:flex;justify-content:space-between;pointer-events:none}
-.galnav button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:18px}
-.close{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.95);font-size:20px;cursor:pointer;z-index:2}
-.dbody{padding:16px 18px 20px;overflow-y:auto}
-.dbody h2{margin:0;font-size:22px;line-height:1.15}
+.galnav{position:absolute;top:208px;inset-inline:10px;display:flex;justify-content:space-between;pointer-events:none}
+.galnav button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:18px}
+.gcount{position:absolute;top:220px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:1px 8px;border-radius:8px;pointer-events:none}
+.close{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.95);font-size:20px;z-index:2}
+.dbody{padding:16px 18px 18px;overflow-y:auto}
+.dbody h2{margin:0;font-size:22px;line-height:1.2}
 .dbody .addr{color:var(--mute);margin-top:2px}
-.big{display:flex;gap:18px;margin:14px 0;padding:12px 0;border-block:1px solid var(--line)}
+.big{display:flex;gap:22px;margin:14px 0;padding:12px 0;border-block:1px solid var(--line)}
 .big div{display:grid}.big b{font-size:22px;font-weight:800}.big small{color:var(--mute);font-size:12px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
 dt{color:var(--mute);font-size:13px;white-space:nowrap}dd{margin:0;font-size:14px}
-dd.na{color:var(--off)}
-.notes{margin-top:14px;background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.notes{margin-top:14px;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-line}
+.approx{margin-top:10px;font-size:12px;color:var(--mute)}
 .nav{display:flex;gap:8px;margin-top:16px}
-.nav a{flex:1;text-align:center;padding:10px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;font-size:14px}
-.nav a:first-child{background:var(--red);border-color:var(--red);color:#fff}
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:3000;display:none;align-items:center;justify-content:center}
+.nav a{flex:1;text-align:center;padding:10px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.nav a:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+.acts{display:flex;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.acts .btn{flex:1;justify-content:center;font-size:13px}
+.glist .item{box-shadow:none;border-color:var(--line)}
+.glist{display:grid;gap:8px;margin-top:14px}
+/* modals */
+.modal{position:fixed;inset:0;background:rgba(20,20,24,.55);z-index:4000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:18px;width:min(620px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:var(--sh2);overflow:hidden}
+.sheet.sm{width:min(380px,100%)}
+.sh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sh h3{margin:0;font-size:18px;flex:1}
+.sb{padding:16px 18px;overflow-y:auto;display:grid;gap:12px}
+.sf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);justify-content:flex-start;align-items:center}
+.sf .msg{flex:1;font-size:13px;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:0}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;resize:vertical;background:var(--soft)}
+textarea:focus,.fld input:focus,.fld select:focus{outline:2px solid var(--ink);background:#fff}
+.drop{border:1.5px dashed #c9c9d2;border-radius:12px;padding:14px;text-align:center;color:var(--mute);font-size:14px;cursor:pointer;background:var(--soft)}
+.drop.over{border-color:var(--ink);background:#fff}
+.prev{display:flex;flex-wrap:wrap;gap:6px}
+.prev div{width:72px;height:72px;border-radius:8px;background:center/cover;position:relative}
+.prev button{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:13px;line-height:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:grid;gap:3px}.fld.w{grid-column:1/-1}
+.fld label{font-size:12px;color:var(--mute);font-weight:500}
+.fld input,.fld select,.fld textarea{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font-size:15px;background:var(--soft);width:100%}
+.fld textarea{height:auto;min-height:70px;padding:8px 10px}
+.loc{font-size:13px;background:#f0f7f0;border:1px solid #cfe5cf;border-radius:10px;padding:8px 10px}
+.loc.warn{background:#fff7e6;border-color:#f3dca5}
+.code{height:52px;text-align:center;font-size:22px;letter-spacing:8px;border:1px solid var(--line);border-radius:10px;width:100%;background:var(--soft)}
+.err{color:var(--red);font-size:13px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:5000;font-size:14px;display:none;box-shadow:var(--sh2)}
+.toast.show{display:block}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:3000;display:none;align-items:center;justify-content:center}
 .lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:90vh}
 .sheetbtn{display:none}
+.fab{display:none}
 @media(max-width:760px){
-  header .sub{display:none}
+  header{padding:10px 12px}
+  header .sub,header .count{display:none}
+  header .add-top{display:none}
   .wrap{grid-template-columns:1fr;position:relative}
-  aside{position:absolute;inset-inline:0;bottom:0;height:46%;z-index:1100;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);transition:height .25s;border:0}
-  aside.min{height:118px}
-  .sheetbtn{display:block;margin:6px auto 0;width:44px;height:5px;border-radius:3px;background:#ccc;border:0;padding:0;cursor:pointer;flex:none}
-  .filters{padding:10px 12px}
-  .detail{top:auto;bottom:0;inset-inline:0;width:100%;height:88%;border-radius:16px 16px 0 0}
+  aside{position:absolute;inset-inline:0;bottom:0;height:46%;z-index:1100;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);transition:height .25s;border:0}
+  aside.min{height:120px}
+  .filters{border-radius:18px 18px 0 0}
+  .sheetbtn{display:block;margin:6px auto 0;width:44px;height:5px;border-radius:3px;background:#ccc;border:0;padding:0;flex:none}
+  .detail{top:auto;bottom:0;inset-inline:0;width:100%;height:90%;border-radius:18px 18px 0 0}
+  .fab{display:flex;position:absolute;top:12px;inset-inline-end:12px;z-index:1050;box-shadow:var(--sh2)}
+  .grid{grid-template-columns:1fr}
+  .sheet{max-height:calc(100vh - 16px)}.modal{padding:8px;align-items:flex-end}
 }
-@media(prefers-reduced-motion:reduce){aside{transition:none}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}.spin{animation:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo"><b>Factor</b><span>Savills</span></div>
-  <div class="sub">מפת היצע משרדים · לשימוש פנימי של מתווכי המשרד</div>
+  <div class="sub">מפת היצע משרדים · לשימוש פנימי</div>
+  <div class="sp"></div>
   <div class="count" id="count"></div>
+  <button class="btn pri add-top" id="addTop">＋ הוסף נכס</button>
 </header>
 <div class="wrap">
   <aside id="side">
     <button class="sheetbtn" id="sheetbtn" aria-label="הגדל או מזער רשימה"></button>
     <div class="filters">
-      <input id="q" type="search" placeholder="חיפוש לפי בניין, כתובת או אזור">
-      <div class="chips" id="sizeChips">
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="חיפוש לפי בניין, כתובת, אזור או חברה"></div>
+      <div class="row2" id="sizeChips">
         <button class="chip" data-size="all" aria-pressed="true">כל הגדלים</button>
-        <button class="chip" data-size="0-500" aria-pressed="false">עד 500 מ״ר</button>
+        <button class="chip" data-size="0-500" aria-pressed="false">עד 500</button>
         <button class="chip" data-size="500-1000" aria-pressed="false">500–1,000</button>
         <button class="chip" data-size="1000-99999" aria-pressed="false">1,000+</button>
+        <select id="deal" class="deal" aria-label="סוג עסקה">
+          <option value="">כל העסקאות</option><option value="direct">השכרה ישירה</option>
+          <option value="sublease">שכירות משנה</option><option value="takeover">טייק־אובר</option>
+        </select>
       </div>
-      <select id="deal" aria-label="סוג עסקה">
-        <option value="">כל סוגי העסקה</option>
-        <option value="direct">השכרה ישירה</option>
-        <option value="sublease">שכירות משנה</option>
-        <option value="takeover">טייק־אובר</option>
-      </select>
-          </div>
+    </div>
     <div class="list" id="list"></div>
   </aside>
   <div class="mapbox">
     <div id="map"></div>
+    <button class="btn pri fab" id="addFab">＋ הוסף נכס</button>
+    <div class="banner" id="banner"><span>לחץ על המפה במיקום הנכון של הנכס</span><button id="bannerX">ביטול</button></div>
     <div class="detail" id="detail" role="dialog" aria-modal="false">
       <button class="close" id="close" aria-label="סגור">×</button>
       <div class="gal" id="gal"></div>
       <div class="galnav" id="galnav"><button id="gprev" aria-label="הקודמת">›</button><button id="gnext" aria-label="הבאה">‹</button></div>
+      <div class="gcount" id="gcount"></div>
       <div class="dbody" id="dbody"></div>
     </div>
   </div>
 </div>
+
+<!-- add listing -->
+<div class="modal" id="addM" role="dialog" aria-modal="true" aria-labelledby="addT">
+  <div class="sheet">
+    <div class="sh"><h3 id="addT">הוספת נכס</h3><button class="btn ghost" data-close>✕</button></div>
+    <div class="sb" id="step1">
+      <p class="hint">הדבק את ההודעה מהוואטסאפ (או כתוב חופשי) והוסף תמונות. ה־AI ימלא את הפרטים, ותוכל לבדוק ולתקן לפני השמירה.</p>
+      <textarea id="aiText" placeholder="לדוגמה: שכירות משנה במגדל ONE קומה 31, 800 מ״ר, 150 ₪ למ״ר, דמי ניהול 20, כניסה מיידית..."></textarea>
+      <label class="drop" id="drop"><input type="file" id="files" accept="image/*" multiple hidden>📷 גרור לכאן תמונות או לחץ לבחירה</label>
+      <div class="prev" id="prev"></div>
+    </div>
+    <div class="sb" id="step2" hidden>
+      <div class="loc" id="locBox"></div>
+      <div class="grid" id="form"></div>
+      <div class="prev" id="prev2"></div>
+    </div>
+    <div class="sf">
+      <button class="btn pri" id="goAI">✨ נתח עם AI</button>
+      <button class="btn pri" id="doSave" hidden>שמור והוסף למפה</button>
+      <button class="btn sec" id="back" hidden>חזרה</button>
+      <span class="msg" id="addMsg"></span>
+    </div>
+  </div>
+</div>
+
+<!-- delete -->
+<div class="modal" id="delM" role="dialog" aria-modal="true" aria-labelledby="delT">
+  <div class="sheet sm">
+    <div class="sh"><h3 id="delT">מחיקת נכס</h3><button class="btn ghost" data-close>✕</button></div>
+    <div class="sb">
+      <p style="margin:0">להוריד מהמפה את <b id="delName"></b>?</p>
+      <p class="hint">הנכס יעבור לארכיון ואפשר יהיה לשחזר אותו. כדי לאשר, הקלד את קוד הכניסה.</p>
+      <input class="code" id="delCode" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+      <div class="err" id="delErr"></div>
+    </div>
+    <div class="sf"><button class="btn pri" id="doDel">מחק מהמפה</button><button class="btn sec" data-close>ביטול</button></div>
+  </div>
+</div>
+
 <div class="lightbox" id="lb"><img id="lbimg" alt=""></div>
+<div class="toast" id="toast"></div>
 
 <script>
 {
@@ -125,13 +230,21 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>n==null||n===''?'':Number(n).toLocaleString('he-IL');
 const safeUrl=u=>/^(https:\/\/|photos\/)/.test(u)?u:'';
 const $=id=>document.getElementById(id);
-let all=[],markers={},current=null,size='all',map=null,AM=null,mode=null,gmBad=false;
+let all=[],markers={},current=null,size='all',map=null,AM=null,mode=null,gmBad=false,editable=false,moveId=null;
 
+function toast(t,ms=2600){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),ms)}
+async function api(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch{}
+  if(!r.ok)throw new Error(j.message||('שגיאה '+r.status));
+  return j;
+}
+
+/* ---------- map ---------- */
 function loadGoogle(){
   return new Promise((res,rej)=>{
-    if(!GMAPS_KEY||GMAPS_KEY.startsWith('PASTE'))return rej(new Error('nokey'));
-    window.__gmInit=res;
-    window.gm_authFailure=()=>useFree();
+    if(!GMAPS_KEY)return rej(new Error('nokey'));
+    window.__gmInit=res;window.gm_authFailure=()=>useFree();
     const sc=document.createElement('script');
     sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GMAPS_KEY)+'&language=iw&region=IL&loading=async&libraries=marker&callback=__gmInit';
     sc.async=true;sc.onerror=()=>rej(new Error('load'));document.head.appendChild(sc);
@@ -147,12 +260,11 @@ async function useFree(){
   try{await addScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')}catch(e){fresh.innerHTML='<div class="mapmsg">לא הצלחנו לטעון את המפה.</div>';return}
   map=L.map('map').setView([32.085,34.79],13);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  map.on('click',e=>mapClick(e.latlng.lat,e.latlng.lng));
   await dataP;render();fit();
 }
 const gid=l=>l.group||l.id;
-function pinEl(label,on){
-  const d=document.createElement('div');d.className='pin'+(on?' on':'');d.textContent=label;return d;
-}
+function pinEl(label,on){const d=document.createElement('div');d.className='pin'+(on?' on':'');d.textContent=label;return d}
 function leafIcon(label,on){const d=pinEl(label,on);d.classList.add('lp');return L.divIcon({className:'',html:d.outerHTML,iconSize:null})}
 function syncMarkers(vis){
   if(!map)return;
@@ -161,24 +273,18 @@ function syncMarkers(vis){
   for(const k in groups){
     const items=groups[k],first=items[0],on=items.some(x=>x.id===current);
     const label=items.length>1?`${items.length} שטחים`:(first.sqm?fmt(first.sqm)+' מ״ר':'משרד');
+    const pos={lat:first.lat,lng:first.lng};
     if(mode==='g'){
-      if(!markers[k]){const m=new AM({map,position:{lat:first.lat,lng:first.lng},content:pinEl(label,on),title:first.title,gmpClickable:true});
+      if(!markers[k]){const m=new AM({map,position:pos,content:pinEl(label,on),title:first.title,gmpClickable:true});
         m.addEventListener('gmp-click',()=>pinClick(k));markers[k]=m}
-      else{markers[k].content=pinEl(label,on);markers[k].zIndex=on?999:null}
+      else{markers[k].content=pinEl(label,on);markers[k].position=pos;markers[k].zIndex=on?999:null}
     }else{
-      if(!markers[k]){markers[k]=L.marker([first.lat,first.lng],{icon:leafIcon(label,on),title:first.title}).addTo(map).on('click',()=>pinClick(k))}
-      else{markers[k].setIcon(leafIcon(label,on));markers[k].setZIndexOffset(on?999:0)}
+      if(!markers[k]){markers[k]=L.marker([pos.lat,pos.lng],{icon:leafIcon(label,on),title:first.title}).addTo(map).on('click',()=>pinClick(k))}
+      else{markers[k].setIcon(leafIcon(label,on));markers[k].setLatLng([pos.lat,pos.lng]);markers[k].setZIndexOffset(on?999:0)}
     }
   }
 }
-function pinClick(k){const items=all.filter(matches).filter(l=>gid(l)===k);if(items.length===1)open(items[0].id);else if(items.length)openGroup(items)}
-function openGroup(items){
-  $('gal').innerHTML='';$('gal').style.display='none';$('galnav').style.display='none';
-  $('dbody').innerHTML=`<h2>${esc(items[0].address)}</h2><div class="addr">${items.length} שטחים פנויים בבניין</div>
-    <div class="glist">${items.map(l=>`<button class="item" data-open="${esc(l.id)}"><div class="thumb">${l.floor?'קומה<br>'+esc(l.floor):''}</div>
-    <div><h3>${esc(l.title)}</h3><div class="tags">${l.sqm?`<span class="tag">${fmt(l.sqm)} מ״ר</span>`:''}${l.price?`<span class="tag">${esc(l.price)}</span>`:''}${l.entry?`<span class="tag">כניסה: ${esc(l.entry)}</span>`:''}</div></div></button>`).join('')}</div>`;
-  $('detail').classList.add('open');panTo(items[0]);
-}
+function pinClick(k){if(moveId)return;const items=all.filter(matches).filter(l=>gid(l)===k);if(items.length===1)open(items[0].id);else if(items.length)openGroup(items)}
 function panTo(l,minZoom){
   if(!map||!l)return;
   if(mode==='g'){map.panTo({lat:l.lat,lng:l.lng});if(minZoom&&map.getZoom()<minZoom)map.setZoom(minZoom)}
@@ -194,9 +300,11 @@ function fit(){
     google.maps.event.addListenerOnce(map,'idle',()=>{if(map.getZoom()>15)map.setZoom(15)});
   }else map.fitBounds(L.latLngBounds(vis.map(l=>[l.lat,l.lng])),{paddingTopLeft:[50,60],paddingBottomRight:[50,bottom],maxZoom:15});
 }
+
+/* ---------- list & detail ---------- */
 function matches(l){
-  const q=$('q').value.trim();
-  if(q&&!(l.title+' '+l.address+' '+(l.area||'')).includes(q))return false;
+  const q=$('q').value.trim().toLowerCase();
+  if(q&&!(l.title+' '+l.address+' '+(l.area||'')+' '+(l.notes||'')).toLowerCase().includes(q))return false;
   if($('deal').value&&l.deal!==$('deal').value)return false;
   if(size!=='all'){const[a,b]=size.split('-').map(Number);if(!l.sqm||l.sqm<a||l.sqm>b)return false}
   return true;
@@ -204,17 +312,22 @@ function matches(l){
 function render(){
   const vis=all.filter(matches);
   $('count').textContent=`${vis.length} משרדים פנויים`;
-  $('list').innerHTML=vis.length?vis.map(l=>{
-    const ph=l.photos&&l.photos[0]?safeUrl(l.photos[0]):'';
-    return `<button class="item ${current===l.id?'on':''}" data-id="${esc(l.id)}">
-      <div class="thumb" ${ph?`style="background-image:url('${esc(ph)}')"`:''}>${ph?'':'אין תמונה'}</div>
-      <div><h3>${esc(l.title)}</h3><div class="addr">${esc(l.address)}</div>
-      <div class="tags">${l.sqm?`<span class="tag">${fmt(l.sqm)} מ״ר</span>`:''}${l.deal?`<span class="tag">${esc(DEAL[l.deal])}</span>`:''}
-      ${l.entry?`<span class="tag">כניסה: ${esc(l.entry)}</span>`:''}</div></div></button>`}).join('')
-    :'<div class="empty">אין נכסים שמתאימים לסינון</div>';
+  $('list').innerHTML=vis.length?vis.map(card).join(''):'<div class="empty">אין נכסים שמתאימים לחיפוש</div>';
   syncMarkers(vis);
 }
-function row(k,v){return `<dt>${k}</dt><dd class="${v?'':'na'}">${v?esc(v):'לא צוין'}</dd>`}
+function card(l){
+  const ph=(l.photos||[]).map(safeUrl).filter(Boolean);
+  return `<button class="item ${current===l.id?'on':''}" data-id="${esc(l.id)}">
+    <div class="thumb" ${ph[0]?`style="background-image:url('${esc(ph[0])}')"`:''}>${ph[0]?(ph.length>1?`<i>${ph.length}</i>`:''):'אין תמונה'}</div>
+    <div><h3>${esc(l.title)}</h3><div class="addr">${esc(l.address)}</div>
+    <div class="tags">${l.sqm?`<span class="tag k">${fmt(l.sqm)} מ״ר</span>`:''}${l.deal?`<span class="tag">${esc(DEAL[l.deal])}</span>`:''}${l.price?`<span class="tag">${esc(String(l.price).slice(0,24))}</span>`:''}${l.entry?`<span class="tag">כניסה: ${esc(l.entry)}</span>`:''}</div></div></button>`;
+}
+function openGroup(items){
+  $('gal').innerHTML='';$('gal').style.display='none';$('galnav').style.display='none';$('gcount').textContent='';
+  $('dbody').innerHTML=`<h2>${esc(items[0].address)}</h2><div class="addr">${items.length} שטחים פנויים בבניין</div><div class="glist">${items.map(card).join('')}</div>`;
+  $('detail').classList.add('open');panTo(items[0]);
+}
+function row(k,v){return v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:''}
 function open(id){
   const l=all.find(x=>x.id===id);if(!l)return;
   current=id;render();
@@ -222,47 +335,143 @@ function open(id){
   const photos=(l.photos||[]).map(safeUrl).filter(Boolean);
   $('gal').innerHTML=photos.length?photos.map(p=>`<img src="${esc(p)}" alt="${esc(l.title)}" loading="lazy">`).join(''):'<div class="none">עדיין אין תמונות לנכס הזה</div>';
   $('galnav').style.display=photos.length>1?'flex':'none';
+  $('gcount').textContent=photos.length>1?`${photos.length} תמונות`:'';
   $('gal').scrollLeft=0;
   const q=encodeURIComponent(l.lat+','+l.lng);
   $('dbody').innerHTML=`<h2>${esc(l.title)}</h2><div class="addr">${esc(l.address)}</div>
-    <div class="big"><div><b>${l.sqm?fmt(l.sqm):'—'}</b><small>מ״ר</small></div>
-      <div><b>${esc(l.floor||'—')}</b><small>קומה</small></div></div>
+    <div class="big"><div><b>${l.sqm?fmt(l.sqm):'—'}</b><small>מ״ר</small></div><div><b>${esc(l.floor||'—')}</b><small>קומה</small></div>${l.price?`<div><b style="font-size:16px">${esc(String(l.price).slice(0,30))}</b><small>מחיר</small></div>`:''}</div>
     ${l.sqmNote?`<div class="notes" style="margin:0 0 12px">${esc(l.sqmNote)}</div>`:''}
-    <dl>${row('סוג עסקה',DEAL[l.deal])}${row('מצב המשרד',l.condition)}${row('עמדות עבודה',l.workstations)}
-    ${row('מועד כניסה',l.entry)}${row('מחיר למ״ר',l.price)}${row('דמי ניהול',l.mgmt)}${row('חניות',l.parking)}
-    ${row('בלעדיות',l.exclusive?'בלעדי ל־Factor Savills':'')}${row('איש קשר',l.contact)}${row('פורסם',l.added)}</dl>${l.approx?'<div class="approx">המיקום על המפה משוער</div>':''}
+    <dl>${row('סוג עסקה',DEAL[l.deal])}${row('מצב המשרד',l.condition)}${row('עמדות וחדרים',l.workstations)}${row('מועד כניסה',l.entry)}
+    ${row('מחיר',l.price)}${row('דמי ניהול',l.mgmt)}${row('חניות',l.parking)}${row('בלעדיות',l.exclusive?'בלעדי ל־Factor Savills':'')}
+    ${row('איש קשר',l.contact)}${row('פורסם',l.added)}</dl>
+    ${l.approx?'<div class="approx">📍 המיקום על המפה משוער</div>':''}
     ${l.notes?`<div class="notes">${esc(l.notes)}</div>`:''}
     <div class="nav"><a href="https://waze.com/ul?ll=${q}&navigate=yes" target="_blank" rel="noopener">ניווט ב־Waze</a>
-    <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">פתח ב־Google Maps</a></div>`;
+    <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps</a></div>
+    ${editable?`<div class="acts"><button class="btn sec" data-act="move">📍 תקן מיקום</button><button class="btn danger" data-act="del">🗑 מחק נכס</button></div>`:''}`;
   $('detail').classList.add('open');
   panTo(l);
 }
 function closeD(){$('detail').classList.remove('open');current=null;render()}
+
+/* ---------- move pin ---------- */
+function startMove(id){moveId=id;$('detail').classList.remove('open');$('banner').classList.add('show');if(innerWidth<=760)$('side').classList.add('min')}
+function stopMove(){moveId=null;$('banner').classList.remove('show')}
+async function mapClick(lat,lng){
+  if(!moveId)return;const l=all.find(x=>x.id===moveId);stopMove();if(!l)return;
+  try{const j=await api('/api/save',{listing:{...l,lat,lng,approx:false}});Object.assign(l,j.listing);render();open(l.id);toast('המיקום עודכן')}
+  catch(e){toast(e.message)}
+}
+
+/* ---------- add with AI ---------- */
+let pics=[],draft=null;
+const FIELDS=[['title','שם הנכס','w'],['address','כתובת','w'],['area','אזור'],['floor','קומה'],['sqm','מ״ר'],['deal','סוג עסקה'],
+  ['price','מחיר'],['mgmt','דמי ניהול'],['entry','מועד כניסה'],['parking','חניות'],['condition','מצב המשרד','w'],['workstations','עמדות וחדרים','w'],
+  ['sqmNote','פירוט שטח','w'],['contact','איש קשר'],['notes','הערות','w']];
+function openAdd(){
+  if(!editable){toast('הוספה עדיין לא זמינה – האחסון לא מחובר');return}
+  pics=[];draft=null;$('aiText').value='';$('addMsg').textContent='';showStep(1);drawPrev();$('addM').classList.add('open');setTimeout(()=>$('aiText').focus(),50);
+}
+function showStep(n){$('step1').hidden=n!==1;$('step2').hidden=n!==2;$('goAI').hidden=n!==1;$('doSave').hidden=n!==2;$('back').hidden=n!==2}
+function drawPrev(){
+  const h=pics.map((p,i)=>`<div style="background-image:url('${p.url}')"><button data-rm="${i}" aria-label="הסר">×</button></div>`).join('');
+  $('prev').innerHTML=h;$('prev2').innerHTML=h;
+}
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const img=new Image();img.onload=()=>{
+      const s=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');
+      c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',.8));
+    };img.onerror=rej;img.src=URL.createObjectURL(file);
+  });
+}
+async function addFiles(fl){
+  for(const f of fl){if(!/^image\//.test(f.type))continue;try{pics.push({url:await shrink(f)})}catch{}}
+  drawPrev();
+}
+function busy(btn,on,label){btn.disabled=on;btn.innerHTML=on?`<span class="spin"></span> ${label}`:btn.dataset.label}
+async function runAI(){
+  const t=$('aiText').value.trim();if(!t){$('addMsg').textContent='הדבק קודם את פרטי ההיצע';return}
+  const b=$('goAI');b.dataset.label=b.dataset.label||b.innerHTML;busy(b,true,'מנתח…');$('addMsg').textContent='';
+  try{
+    const {draft:d}=await api('/api/parse',{text:t});draft=d;
+    $('form').innerHTML=FIELDS.map(([k,lab,w])=>`<div class="fld ${w||''}"><label for="f_${k}">${lab}</label>${
+      k==='deal'?`<select id="f_${k}"><option value="">לא צוין</option>${Object.entries(DEAL).map(([v,n])=>`<option value="${v}" ${d.deal===v?'selected':''}>${n}</option>`).join('')}</select>`
+      :k==='notes'?`<textarea id="f_${k}">${esc(d[k]||'')}</textarea>`
+      :`<input id="f_${k}" value="${esc(d[k]||'')}" ${k==='sqm'?'inputmode="numeric"':''}>`}</div>`).join('');
+    const lb=$('locBox');lb.className='loc'+(d.approx?' warn':'');
+    lb.innerHTML=d.approx?'⚠️ לא מצאתי את הכתובת במפה. הנכס יישמר במיקום משוער, ואחרי השמירה תוכל ללחוץ "תקן מיקום".'
+      :`📍 נמצא במפה: ${esc(d.found)}<br><span class="hint">אם הסיכה לא מדויקת, אחרי השמירה לחץ "תקן מיקום".</span>`;
+    showStep(2);
+  }catch(e){$('addMsg').textContent=e.message}
+  finally{busy(b,false)}
+}
+async function save(){
+  const b=$('doSave');b.dataset.label=b.dataset.label||b.innerHTML;
+  const L={...draft};FIELDS.forEach(([k])=>L[k]=$('f_'+k).value);
+  if(!L.title.trim()){$('addMsg').textContent='חסר שם לנכס';return}
+  try{
+    const urls=[];
+    for(let i=0;i<pics.length;i++){busy(b,true,`מעלה תמונה ${i+1}/${pics.length}`);urls.push((await api('/api/upload',{dataUrl:pics[i].url})).url)}
+    busy(b,true,'שומר…');
+    const {listing}=await api('/api/save',{listing:{...L,photos:urls}});
+    all.push(listing);$('addM').classList.remove('open');render();open(listing.id);panTo(listing,15);toast('הנכס נוסף למפה');
+  }catch(e){$('addMsg').textContent=e.message}
+  finally{busy(b,false)}
+}
+
+/* ---------- delete ---------- */
+let delId=null;
+function openDel(id){const l=all.find(x=>x.id===id);if(!l)return;delId=id;$('delName').textContent=l.title;$('delCode').value='';$('delErr').textContent='';$('delM').classList.add('open');setTimeout(()=>$('delCode').focus(),50)}
+async function doDel(){
+  const b=$('doDel');b.dataset.label=b.dataset.label||b.innerHTML;busy(b,true,'מוחק…');
+  try{await api('/api/delete',{id:delId,password:$('delCode').value});all=all.filter(x=>x.id!==delId);$('delM').classList.remove('open');closeD();toast('הנכס הוסר מהמפה')}
+  catch(e){$('delErr').textContent=e.message}
+  finally{busy(b,false)}
+}
+
+/* ---------- events ---------- */
 $('close').onclick=closeD;
-$('dbody').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('lb').classList.remove('open');closeD()}});
+$('dbody').addEventListener('click',e=>{
+  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='del')openDel(current);else startMove(current);return}
+  const b=e.target.closest('.item');if(b)open(b.dataset.id);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('lb').classList.remove('open');document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));if(moveId)stopMove()}});
 $('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;open(b.dataset.id);panTo(all.find(x=>x.id===b.dataset.id),15)});
 $('q').oninput=render;$('deal').onchange=render;
 $('sizeChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;size=c.dataset.size;
-  for(const x of $('sizeChips').children)x.setAttribute('aria-pressed',x===c);render()});
+  for(const x of $('sizeChips').querySelectorAll('.chip'))x.setAttribute('aria-pressed',x===c);render()});
 const step=d=>{const g=$('gal');g.scrollBy({left:-d*g.clientWidth,behavior:'smooth'})};
 $('gprev').onclick=()=>step(-1);$('gnext').onclick=()=>step(1);
 $('gal').addEventListener('click',e=>{if(e.target.tagName==='IMG'){$('lbimg').src=e.target.src;$('lb').classList.add('open')}});
 $('lb').onclick=()=>$('lb').classList.remove('open');
 $('sheetbtn').onclick=()=>$('side').classList.toggle('min');
+$('addTop').onclick=openAdd;$('addFab').onclick=openAdd;
+$('goAI').onclick=runAI;$('doSave').onclick=save;$('back').onclick=()=>showStep(1);
+$('files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const dz=$('drop');dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');addFiles(e.dataTransfer.files)};
+$('aiText').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length)addFiles(f)});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){pics.splice(+r.dataset.rm,1);drawPrev()}
+  if(e.target.closest('[data-close]')||e.target.classList.contains('modal'))e.target.closest('.modal')?.classList.remove('open')});
+$('doDel').onclick=doDel;$('delCode').onkeydown=e=>{if(e.key==='Enter')doDel()};
+$('bannerX').onclick=stopMove;
 
-const dataP=fetch('listings.json?v='+Date.now()).then(r=>r.json()).then(d=>{
-  all=(d.listings||[]).filter(l=>isFinite(l.lat)&&isFinite(l.lng));render();
-}).catch(()=>{$('list').innerHTML='<div class="empty">לא הצלחנו לטעון את רשימת הנכסים</div>'});
+/* ---------- data ---------- */
+const dataP=fetch('/api/listings',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
+  .catch(()=>fetch('listings.json?v='+Date.now()).then(r=>r.json()))
+  .then(d=>{editable=!!d.editable;all=(d.listings||[]).filter(l=>l.status!=='archived'&&isFinite(l.lat)&&isFinite(l.lng));render()})
+  .catch(()=>{$('list').innerHTML='<div class="empty">לא הצלחנו לטעון את רשימת הנכסים</div>'});
 
 loadGoogle().then(async()=>{
   const {Map}=await google.maps.importLibrary('maps');
   ({AdvancedMarkerElement:AM}=await google.maps.importLibrary('marker'));
-  if(mode==='leaf')return;
-  if(gmBad)return useFree();
+  if(mode==='leaf')return;if(gmBad)return useFree();
   mode='g';
   map=new Map($('map'),{center:{lat:32.085,lng:34.79},zoom:13,mapId:GMAPS_MAP_ID,
     gestureHandling:'greedy',mapTypeControl:true,streetViewControl:true,fullscreenControl:false,clickableIcons:false});
+  map.addListener('click',e=>mapClick(e.latLng.lat(),e.latLng.lng()));
   let ok=false;google.maps.event.addListenerOnce(map,'tilesloaded',()=>{ok=true});
   setTimeout(()=>{if(!ok&&mode==='g')useFree()},5000);
   await dataP;if(mode!=='g')return;render();fit();
